@@ -69,6 +69,9 @@
 ;; columns; icons of other design sizes (14px gutter icons, 28px dialog
 ;; icons, ...) are scaled by the same factor.
 
+;; `expui-icons-dired-mode', in expui-icons-dired.el, shows the icons in
+;; Dired and dired-sidebar buffers.
+
 ;;; Code:
 
 (eval-when-compile (require 'cl-lib))

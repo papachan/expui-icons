@@ -74,6 +74,12 @@ is slow over a network connection."
 (defun expui-icons-dired--refresh ()
   "Redraw every icon in the current Dired buffer."
   (when (and (derived-mode-p 'dired-mode)
+             ;; Nil while a mode hook runs before (re)reading the listing,
+             ;; e.g. when `dired-sidebar-mode' (derived from `dired-mode')
+             ;; wipes the buffer-local state of an already-filled buffer;
+             ;; `dired-get-filename' would then signal "No subdir-alist".
+             ;; `dired-after-readin-hook' draws the icons once it's read.
+             dired-subdir-alist
              (or expui-icons-dired-remote
                  (not (file-remote-p default-directory))))
     (expui-icons-dired--remove)
